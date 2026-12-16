@@ -801,29 +801,27 @@ if __name__ == "__main__":
 
     info_ui = Text(text="", position=(-0.86, 0.46), scale=1.08)
     help_ui = Text(
-        text="[Scroll] Zoom | [SPACE] Pause | [+/-] Speed | [T] +2h | [M] Season | [1-5] Weather",
+        text="[Scroll] Zoom | [SPACE] Pause | [+/-] Speed | [T] +2h | [M] Season",
         position=(-0.86, -0.46),
         scale=0.82,
         color=color.yellow
     )
 
     def input(key):
-        if key == "space": world.paused = not world.paused
-        elif key in ["+", "="]: world.time_scale = min(10.0, world.time_scale + 1.0)
-        elif key == "-": world.time_scale = max(1.0, world.time_scale - 1.0)
-        elif key == "t": world.skip_hours(2)
-        elif key == "m": world.next_season()
-        elif key == "1": world.weather.set_weather("clear")
-        elif key == "2": world.weather.set_weather("rain")
-        elif key == "3": world.weather.set_weather("snow")
-        elif key == "4": world.weather.set_weather("fog")
-        elif key == "5": world.weather.set_weather("storm")
-        elif key == "f5":
+        k = key.lower()
+        if k == "space": world.paused = not world.paused
+        elif k in ["+", "="]: world.time_scale = min(10.0, world.time_scale + 1.0)
+        elif k == "-": world.time_scale = max(1.0, world.time_scale - 1.0)
+        elif k == "t": world.skip_hours(2)
+        elif k == "m": world.next_season()
+        elif k == "f5":
             world.save_state()
             print("[SAVE] World state saved.")
-        elif key == "f9":
+        elif k == "f9":
             world.load_state()
             print("[LOAD] World state loaded.")
+
+
 
     def update():
         info_ui.text = world.get_status_text()
