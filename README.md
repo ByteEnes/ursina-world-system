@@ -15,7 +15,7 @@ It seamlessly transitions from a detailed surface environment (a modern villa wi
 ## Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ByteEnes/ursina-world-system
    cd ursina-world-system
    ```
 2. Install dependencies:
