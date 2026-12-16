@@ -1,1 +1,2 @@
-ursina>=6.0.0
+ursina
+pillow
